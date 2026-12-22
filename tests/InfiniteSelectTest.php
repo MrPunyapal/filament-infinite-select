@@ -451,3 +451,40 @@ test('page number resets correctly for first page and handles zero limit safely'
 
     expect($pages)->toBe([1, 2, 4]);
 });
+
+test('native initial options use the configured paginated relationship instead of unpreloaded relationship options', function () {
+    $calls = [];
+
+    $select = InfiniteSelect::make('products')
+        ->multiple()
+        ->relationship('products', 'product_name')
+        ->searchable(['product_name', 'product_type'])
+        ->perPage(fn (): int => 2)
+        ->getPaginatedOptionsUsing(function (int $offset, int $limit, ?string $search) use (&$calls): array {
+            $calls[] = [$offset, $limit, $search];
+
+            return [
+                'options' => [10 => 'Apple', 20 => 'Banana'],
+                'hasMore' => true,
+            ];
+        });
+
+    expect($select->getOptionsForJs())->toBe($select->getPaginatedOptionsForJs(0, null)['options'])
+        ->toHaveCount(2)
+        ->and($calls)->toBe([[0, 2, null], [0, 2, null]]);
+});
+
+test('native initial options preserve normal select behavior without pagination', function () {
+    $select = InfiniteSelect::make('products')->options([10 => 'Apple', 20 => 'Banana']);
+    $native = Select::make('products')->options([10 => 'Apple', 20 => 'Banana']);
+
+    expect($select->getOptionsForJs())->toBe($native->getOptionsForJs())->toHaveCount(2);
+});
+
+test('native initial options return an empty list for explicitly empty paginated results', function () {
+    $select = InfiniteSelect::make('products')
+        ->options([10 => 'Should not appear'])
+        ->getPaginatedOptionsUsing(fn (): array => ['options' => [], 'hasMore' => false]);
+
+    expect($select->getOptionsForJs())->toBe([]);
+});

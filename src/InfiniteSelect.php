@@ -141,7 +141,24 @@ class InfiniteSelect extends Select
         ];
     }
 
-    #[ExposedLivewireMethod]
+    /**
+     * Filament 5.12+ fetches the first page by calling this native method.
+     * Keep the older exposure attribute for Filament 4 and early Filament 5.
+     *
+     * @return array<array{'label': string, 'value': string}>
+     */
+    #[ExposedLivewireMethod] // @phpstan-ignore attribute.deprecated (Filament 4 and early 5 require this attribute.)
+    #[Renderless]
+    public function getOptionsForJs(): array
+    {
+        if (! $this->hasPaginatedOptions()) {
+            return parent::getOptionsForJs();
+        }
+
+        return $this->getPaginatedOptionsForJs(0)['options'];
+    }
+
+    #[ExposedLivewireMethod] // @phpstan-ignore attribute.deprecated (Filament 4 and early 5 require this attribute.)
     #[Renderless]
     public function getPaginatedOptionsForJs(int $offset, ?string $search = null): array
     {
