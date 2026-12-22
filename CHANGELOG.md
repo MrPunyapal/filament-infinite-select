@@ -2,6 +2,17 @@
 
 All notable changes to `filament-select-with-lazy-loading` will be documented in this file.
 
+## v0.2.3 - 2026-12-22
+
+### What's Changed
+
+- Fix the empty dropdown when using paginated, searchable relationships on Filament 5.12 and later, while preserving Filament 4 and 5 compatibility.
+- Add regression coverage for first-page options, ordinary selects, and empty pagination results.
+
+Thanks to @rahulhaque for reporting and identifying the native option-loading method in #13.
+
+**Full Changelog**: https://github.com/MrPunyapal/filament-infinite-select/compare/v0.2.2...v0.2.3
+
 ## v0.2.2 - 2026-11-25
 
 ### What's Changed
