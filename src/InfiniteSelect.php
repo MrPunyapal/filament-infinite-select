@@ -147,7 +147,7 @@ class InfiniteSelect extends Select
      *
      * @return array<array{'label': string, 'value': string}>
      */
-    #[ExposedLivewireMethod]
+    #[ExposedLivewireMethod] // @phpstan-ignore attribute.deprecated (Filament 4 and early 5 require this attribute.)
     #[Renderless]
     public function getOptionsForJs(): array
     {
@@ -158,7 +158,7 @@ class InfiniteSelect extends Select
         return $this->getPaginatedOptionsForJs(0)['options'];
     }
 
-    #[ExposedLivewireMethod]
+    #[ExposedLivewireMethod] // @phpstan-ignore attribute.deprecated (Filament 4 and early 5 require this attribute.)
     #[Renderless]
     public function getPaginatedOptionsForJs(int $offset, ?string $search = null): array
     {
